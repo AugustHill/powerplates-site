@@ -22,6 +22,7 @@ function memoryStore() {
   return {
     map,
     async get(key) { return map.has(key) ? JSON.parse(map.get(key).text) : null; },
+    async getMetadata(key) { return map.has(key) ? { etag: map.get(key).etag, metadata: {} } : null; },
     async getWithMetadata(key) {
       const e = map.get(key);
       return e ? { data: JSON.parse(e.text), etag: e.etag, metadata: {} } : null;
@@ -135,7 +136,9 @@ test('merging never overwrites, keeps couples apart, and leaves removed people r
 
 test('it stays shut until a long enough passcode is saved', async () => {
   const { ctx } = world({ MATCH_PASSCODE_DERRICK: 'short' });
-  assert.deepEqual((await call(ctx, 'status')).body, { ready: false, user: null });
+  assert.deepEqual((await call(ctx, 'status')).body, { ready: false, list: 'empty', user: null });
+  const down = { ...ctx, store: { getMetadata: async () => { throw new Error('storage down'); } } };
+  assert.equal((await call(down, 'status')).body.list, 'unreachable');
   assert.equal((await call(ctx, 'login', { body: { passcode: 'short' } })).status, 503);
   assert.equal((await call(ctx, 'data')).status, 401);
   assert.equal(configuredUsers({ MATCH_PASSCODE_DERRICK: 'same words here', MATCH_PASSCODE_BROOKE: 'Same Words Here' }).length, 1);
@@ -316,6 +319,7 @@ test('a save made in between is not overwritten (real storage library)', async (
     ctx.store = {
       get: (...args) => store.get(...args),
       setJSON: (...args) => store.setJSON(...args),
+      getMetadata: (...args) => store.getMetadata(...args),
       async getWithMetadata(key, options) {
         const current = await store.getWithMetadata(key, options);
         if (key === 'people' && meanwhile) {

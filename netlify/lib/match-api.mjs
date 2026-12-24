@@ -554,8 +554,11 @@ export async function handle(request, ctx) {
 
     if (action === 'status') {
       const ready = configuredUsers(ctx.env).length > 0;
-      const user = ready ? await currentUser(request, ctx) : null;
-      return reply(200, { ready, user: user ? { id: user.id, name: user.name } : null });
+      // Says only whether the private storage answers and holds a list.
+      const list = await ctx.store.getMetadata('people', { consistency: 'strong' })
+        .then((found) => (found ? 'loaded' : 'empty'), () => 'unreachable');
+      const user = ready && list !== 'unreachable' ? await currentUser(request, ctx) : null;
+      return reply(200, { ready, list, user: user ? { id: user.id, name: user.name } : null });
     }
     if (action === 'login') return await login(body, ctx);
     if (action === 'logout') return reply(200, { ok: true }, { 'Set-Cookie': cookieHeader('', 0) });
