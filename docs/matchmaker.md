@@ -27,5 +27,7 @@ Sign-in by passcode. Nothing about any person is stored in this repository.
 | `MATCH_PASSCODE_BROOKE` | Passcode for Brooke (optional) |
 | `FOLLOWUPBOSS_API_KEY` | Lets the page read contacts and add notes |
 
-Run `scripts/setup-matchmaker.ps1` to set or change them. Changing a passcode signs
-that person out everywhere. The page stays shut until a passcode is saved.
+Run `scripts/setup-matchmaker.ps1` to set or change them. Add `-KeyOnly` to change
+just the Follow Up Boss key, or `-CheckOnly` to test that the computer can reach the
+settings. Changing a passcode signs that person out everywhere. The page stays shut
+until a passcode is saved.
