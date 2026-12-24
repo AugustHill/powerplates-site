@@ -9,7 +9,7 @@ $page = 'https://tampapowerplates.com/match'
 
 function Read-Passcode([string]$question, [bool]$optional) {
     while ($true) {
-        $value = ([string](Read-Host $question)).Trim()
+        $value = (([string](Read-Host $question)) -replace '\s+', ' ').Trim()
         if ($optional -and -not $value) { return '' }
         if ($value.Contains('"')) { Write-Host 'Leave out quotation marks.' -ForegroundColor Yellow; continue }
         if ($value.Length -ge 10) { return $value }
