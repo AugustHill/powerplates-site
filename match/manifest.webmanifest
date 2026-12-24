@@ -1,0 +1,12 @@
+{
+  "name": "Power Plates Matchmaker",
+  "short_name": "Matchmaker",
+  "start_url": "/match/",
+  "scope": "/match/",
+  "display": "standalone",
+  "background_color": "#F2F0EF",
+  "theme_color": "#102E38",
+  "icons": [
+    { "src": "/images/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "powerplates-site",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/match.test.mjs"
+  },
+  "dependencies": {
+    "@netlify/blobs": "11.1.15"
+  }
+}
