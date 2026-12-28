@@ -681,3 +681,9 @@ html { background: #1c0f08; }
   .ck-polaroid:hover { transform: rotate(var(--r, -2deg)); }
   .ck-flyer-col a.ck-flyer:hover { transform: rotate(1.6deg); }
 }
+
+/* ---------- Archive bar on the 2026 recap ---------- */
+
+.ck-page .ck-archive-bar { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 18px; padding: 13px 18px; background: var(--ck-red-dk); color: var(--ck-cream); text-align: center; }
+.ck-page .ck-archive-bar p { margin: 0; font-family: var(--ck-cond); font-size: 1.15rem; font-weight: 600; }
+.ck-page .ck-archive-bar a { font-family: var(--ck-cond); font-size: 1.15rem; font-weight: 700; color: #ffd36b; text-underline-offset: 3px; }

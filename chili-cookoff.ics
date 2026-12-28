@@ -21,13 +21,13 @@ TZNAME:EDT
 END:DAYLIGHT
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:chili-cookoff-2026-12-05@tampapowerplates.com
-DTSTAMP:20261017T120000Z
-DTSTART;TZID=America/New_York:20261205T140000
-DTEND;TZID=America/New_York:20261205T160000
-SUMMARY:Fourth Annual Power Plates Chili Cook-Off
+UID:chili-cookoff-2027-12-04@tampapowerplates.com
+DTSTAMP:20261227T120000Z
+DTSTART;TZID=America/New_York:20271204T140000
+DTEND;TZID=America/New_York:20271204T160000
+SUMMARY:5th Annual Power Plates Chili Cook-Off
 LOCATION:7venth Sun Brewing Company\, 1012 Broadway\, Dunedin\, FL 34698
-DESCRIPTION:Chili cook-off benefiting Toys for Tots. Tickets are $25 and include one free beer. Tickets: https://dunedinchili.eventbrite.com
+DESCRIPTION:Holiday chili cook-off for Toys for Tots. https://tampapowerplates.com/chili
 URL:https://tampapowerplates.com/chili
 END:VEVENT
 END:VCALENDAR

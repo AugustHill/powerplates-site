@@ -26,9 +26,15 @@
   </url>
   <url>
     <loc>https://tampapowerplates.com/chili.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tampapowerplates.com/chili-2026.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
   </url>
   <url>
     <loc>https://tampapowerplates.com/media.html</loc>

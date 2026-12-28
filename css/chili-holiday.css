@@ -1,0 +1,321 @@
+/* ============================================
+   5th Annual Chili Cook-Off (chili.html), 2027
+   Styled after the painted header art: twilight blue and sunset
+   orange, cream western lettering with a deep red edge, table
+   wood, parchment, pine garland, mistletoe and red bows.
+   Everything is scoped to .hx-page so no other page is affected.
+   The 2026 recap (chili-2026.html) keeps css/chili.css.
+   Artwork lives in images/chili/2027/.
+   ============================================ */
+
+html { background: #24140a; }
+
+.hx-page {
+  --hx-ink: #2a160b;
+  --hx-red: #971812;
+  --hx-red-dk: #5e0c09;
+  --hx-cream: #f8e7bd;
+  --hx-gold: #ffc766;
+  --hx-brass: #d9a54e;
+  --hx-pine: #27461a;
+  --hx-navy: #0f1f47;
+  --hx-muted: #6b4a2b;
+  --hx-display: 'Rye', 'Rockwell', Georgia, serif;
+  --hx-script: 'Playball', 'Brush Script MT', cursive;
+  --hx-serif: 'Alegreya', Georgia, serif;
+  --hx-caps: 'Alegreya SC', 'Alegreya', Georgia, serif;
+  background: #f1dfb4;
+  color: var(--hx-ink);
+  font-family: var(--hx-serif);
+  font-size: 18px;
+  overflow-x: hidden;
+}
+
+.hx-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- Menu bar, matched to the night sky ---------- */
+
+.hx-page .site-header { background: var(--hx-navy); border-bottom-color: var(--hx-brass); }
+.hx-page .main-nav a.active { background: var(--hx-red); }
+@media (max-width: 880px) { .hx-page .main-nav { background: var(--hx-navy); border-bottom-color: var(--hx-brass); } }
+
+/* ---------- Header art ---------- */
+
+.hx-page .hx-hero { padding: 0; background: var(--hx-navy) url(../images/chili/2027/backdrop.webp) center / cover; }
+.hx-hero picture { display: block; }
+.hx-art {
+  display: block; margin: 0 auto; height: auto;
+  width: min(100%, calc((100vh - 95px) * 1.7768));
+  box-shadow: 0 0 70px rgba(4, 8, 22, .8);
+}
+@media (max-height: 560px), (max-width: 700px) { .hx-art { width: 100%; } }
+
+/* ---------- Sections ---------- */
+
+.hx-sec { position: relative; padding: 70px 0; }
+.hx-narrow { max-width: 1040px; }
+.hx-sec > .wrap { position: relative; z-index: 1; }
+.hx-wood { background: linear-gradient(rgba(22, 9, 2, .16), rgba(22, 9, 2, .16)), url(../images/chili/2027/wood.webp); color: var(--hx-cream); }
+.hx-wood + .hx-wood { padding-top: 0; }
+.hx-sky { background: linear-gradient(180deg, #0c1a40 0%, #1d3870 55%, #3b4579 100%); color: var(--hx-cream); }
+.hx-sunset { background: linear-gradient(180deg, #152858 0%, #3d376d 48%, #8d4658 80%, #c9623a 100%); color: var(--hx-cream); }
+.hx-night { background: linear-gradient(180deg, #0a1535, #1b2f62); color: var(--hx-cream); }
+.hx-pine {
+  background: radial-gradient(ellipse 90% 60% at 50% 0%, rgba(110, 150, 70, .32), transparent 70%), #17270f;
+  color: var(--hx-cream);
+}
+.hx-cream { background: #f1dfb4 url(../images/chili/paper.jpg); color: var(--hx-ink); }
+
+/* pine garland hung across the top of a section */
+.hx-sec.hx-hung { padding-top: 132px; }
+.hx-garland {
+  position: absolute; z-index: 3; top: -3px; left: 0; right: 0; height: 99px; pointer-events: none;
+  background: url(../images/chili/2027/garland.webp) repeat-x center top / auto 99px;
+}
+.hx-mistletoe { position: absolute; z-index: 2; top: 46px; width: clamp(80px, 12vw, 160px); height: auto; pointer-events: none; filter: drop-shadow(0 8px 8px rgba(0, 0, 0, .4)); }
+.hx-mistletoe.left { left: 1.5vw; }
+.hx-mistletoe.right { right: 1.5vw; }
+
+/* ---------- Parchment cards ---------- */
+
+.hx-paper {
+  background: #f5e6c0 url(../images/chili/paper.jpg);
+  color: var(--hx-ink);
+  border-radius: 16px;
+  border: 3px solid var(--hx-brass);
+  box-shadow: 0 0 0 2px #5e3a14, 0 24px 48px rgba(0, 0, 0, .5), inset 0 0 70px rgba(150, 92, 30, .2);
+  padding: clamp(20px, 4.2vw, 46px);
+}
+
+/* ---------- Lettering ---------- */
+
+.hx-page .hx-eyebrow { margin: 0; text-align: center; font-family: var(--hx-script); font-size: 1.9rem; line-height: 1.2; color: var(--hx-red); }
+.hx-page .hx-h2 {
+  margin: 0 0 .55em; text-align: center; font-family: var(--hx-display); font-weight: 400;
+  font-size: clamp(1.85rem, 4.4vw, 3.1rem); line-height: 1.18; color: var(--hx-red);
+  text-shadow: 0 2px 0 rgba(255, 240, 200, .9), 0 4px 0 rgba(94, 12, 9, .25);
+}
+.hx-page .hx-sky .hx-h2, .hx-page .hx-sunset .hx-h2, .hx-page .hx-night .hx-h2, .hx-page .hx-pine .hx-h2 {
+  color: var(--hx-cream); text-shadow: 0 2px 0 #8e1a12, 0 4px 0 #8e1a12, 0 6px 0 var(--hx-red-dk), 0 10px 16px rgba(0, 0, 0, .45);
+}
+.hx-page .hx-sky .hx-eyebrow, .hx-page .hx-sunset .hx-eyebrow, .hx-page .hx-night .hx-eyebrow, .hx-page .hx-pine .hx-eyebrow { color: var(--hx-gold); }
+.hx-page .hx-paper .hx-h2 { color: var(--hx-red); text-shadow: 0 2px 0 rgba(255, 240, 200, .9), 0 4px 0 rgba(94, 12, 9, .25); }
+.hx-page .hx-paper .hx-eyebrow { color: var(--hx-red); }
+.hx-red { color: var(--hx-red); }
+.hx-page h2, .hx-page h3, .hx-lede, .hx-award p { text-wrap: balance; }
+.hx-gold { color: var(--hx-gold); }
+.hx-gift-bow { display: block; width: 150px; height: auto; margin: -4px auto 6px; }
+.hx-lede { text-align: center; max-width: 58ch; margin: 0 auto 1.5em; font-size: 1.15rem; }
+
+/* ---------- Buttons ---------- */
+
+.hx-btn-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 28px; }
+.hx-page .btn { font-family: var(--hx-caps); font-weight: 700; font-size: 1.12rem; letter-spacing: .04em; line-height: 1.2; text-align: center; justify-content: center; text-transform: none; }
+.hx-btn { background: linear-gradient(#b81e18, #8f130f); color: var(--hx-cream); border: 2px solid var(--hx-brass); box-shadow: 0 5px 0 #4d0806; }
+.hx-btn-green { background: linear-gradient(#3b5f22, #223f10); color: var(--hx-cream); border: 2px solid var(--hx-brass); box-shadow: 0 5px 0 #132507; }
+.hx-btn:hover, .hx-btn-green:hover { filter: brightness(1.12); }
+.hx-btn-outline { border: 2px solid currentColor; color: var(--hx-ink); }
+.hx-btn-outline:hover { background: var(--hx-ink); border-color: var(--hx-ink); color: var(--hx-cream); }
+.hx-page .btn:focus-visible, .hx-page summary:focus-visible { outline: 3px solid #4aa3e0; outline-offset: 3px; }
+
+.hx-ic {
+  display: inline-grid; place-items: center; flex: none; width: 50px; height: 50px; border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #c52a22, #760e0a); color: var(--hx-cream); border: 2px solid var(--hx-brass);
+}
+.hx-ic svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- Ticket card on the table ---------- */
+
+.hx-facts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 20px; }
+.hx-facts li { display: flex; align-items: center; gap: 14px; }
+.hx-facts b { display: block; font-size: 1.25rem; font-weight: 800; line-height: 1.2; }
+.hx-facts div span { display: block; font-size: 1rem; line-height: 1.35; color: var(--hx-muted); }
+.hx-count-label { margin: 30px 0 0; text-align: center; font-family: var(--hx-script); font-size: 1.9rem; color: var(--hx-red); }
+.hx-page .countdown { margin: .5rem 0 0; gap: 12px; }
+.hx-page .countdown-unit {
+  background: linear-gradient(rgba(20, 8, 2, .3), rgba(20, 8, 2, .3)), url(../images/chili/2027/wood.webp);
+  color: var(--hx-cream); border: 2px solid var(--hx-brass); border-radius: 10px; padding: 14px 8px 8px; min-width: 100px;
+  box-shadow: 0 7px 14px rgba(0, 0, 0, .28);
+}
+.hx-page .countdown-value { font-family: var(--hx-display); font-size: 2.3rem; font-variant-numeric: tabular-nums; text-shadow: 0 3px 0 var(--hx-red-dk); }
+.hx-page .countdown-label { font-family: var(--hx-caps); font-weight: 700; font-size: .9rem; letter-spacing: .1em; text-transform: none; color: var(--hx-gold); }
+.hx-done { margin: 14px 0 0; text-align: center; font-family: var(--hx-script); font-size: 2rem; color: var(--hx-red); }
+
+/* ---------- Sponsorship ---------- */
+
+.hx-plaid {
+  background-color: #b01712;
+  background-image:
+    linear-gradient(90deg, rgba(16, 6, 4, .55) 50%, transparent 50%),
+    linear-gradient(rgba(16, 6, 4, .55) 50%, transparent 50%);
+  background-size: 34px 34px;
+}
+.hx-sponsor { padding-top: 0; }
+.hx-band { margin: 0 calc(-1 * clamp(20px, 4.2vw, 46px)) 32px; padding: 18px; border-radius: 13px 13px 0 0; text-align: center; border-bottom: 3px solid var(--hx-brass); }
+.hx-band span {
+  display: inline-block; padding: 8px 24px 6px; background: #f8ebc8; color: var(--hx-red); border: 2px solid var(--hx-brass); border-radius: 8px;
+  font-family: var(--hx-display); font-size: clamp(1.05rem, 2.6vw, 1.5rem);
+}
+.hx-sponsor-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 36px; align-items: center; }
+.hx-page .hx-sponsor .hx-h2 { text-align: left; font-size: clamp(1.55rem, 3vw, 2.15rem); }
+.hx-perks { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 16px; }
+.hx-perks li { display: flex; gap: 14px; align-items: flex-start; }
+.hx-perks h3 { margin: 0; font-family: var(--hx-caps); font-size: 1.35rem; font-weight: 700; line-height: 1.25; color: var(--hx-ink); }
+.hx-perks p { margin: 0; line-height: 1.45; }
+
+.hx-tag-wrap { display: flex; justify-content: center; filter: drop-shadow(0 18px 18px rgba(60, 28, 6, .45)); }
+.hx-gift-tag {
+  position: relative; width: min(304px, 100%); transform: rotate(2.5deg); text-align: center;
+  background: #fdf4db; padding: 108px 20px 30px;
+  clip-path: polygon(20% 0, 80% 0, 100% 14%, 100% 100%, 0 100%, 0 14%);
+}
+.hx-tag-bow { position: absolute; top: 14px; left: 50%; width: 132px; height: auto; margin-left: -66px; }
+.hx-gift-tag span { display: block; }
+.hx-price { font-family: var(--hx-display); font-size: clamp(3.6rem, 8vw, 4.8rem); line-height: 1.1; color: var(--hx-red); text-shadow: 0 3px 0 #e5c278; }
+.hx-per { font-family: var(--hx-caps); font-weight: 700; font-size: 1.3rem; letter-spacing: .08em; }
+.hx-all { margin: 14px 0 0; font-family: var(--hx-script); font-size: 1.95rem; line-height: 1.25; color: var(--hx-pine); }
+.hx-check { margin: 14px 0 0; padding-top: 14px; border-top: 2px dashed rgba(94, 58, 20, .4); font-size: 1rem; line-height: 1.4; }
+
+/* ---------- Awards ---------- */
+
+.hx-awards { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 42px 18px; }
+.hx-award {
+  position: relative; background: #f5e6c0 url(../images/chili/paper.jpg); color: var(--hx-ink); border: 3px solid var(--hx-brass);
+  border-radius: 14px; padding: 44px 16px 20px; text-align: center; box-shadow: 0 16px 28px rgba(0, 0, 0, .4);
+}
+.hx-bow { position: absolute; top: -27px; left: 50%; width: 94px; height: auto; margin-left: -47px; filter: drop-shadow(0 4px 4px rgba(0, 0, 0, .35)); }
+.hx-award h3 { margin: 6px 0 8px; font-family: var(--hx-display); font-weight: 400; font-size: 1.16rem; line-height: 1.3; color: var(--hx-red); }
+.hx-award p { margin: 0; font-size: 1rem; line-height: 1.4; }
+.hx-award.is-new { border-color: var(--hx-gold); box-shadow: 0 0 0 3px var(--hx-gold), 0 0 34px rgba(255, 199, 102, .55); }
+.hx-new {
+  position: absolute; z-index: 1; top: -15px; right: -10px; transform: rotate(8deg); padding: 3px 12px 4px; border-radius: 5px;
+  background: var(--hx-gold); color: #2b1605; font-family: var(--hx-caps); font-weight: 700; font-size: 1rem; box-shadow: 0 4px 8px rgba(0, 0, 0, .3);
+}
+
+/* ---------- Day timeline ---------- */
+
+.hx-timeline { list-style: none; margin: 30px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.hx-timeline li {
+  background: url(../images/chili/2027/wood.webp); color: var(--hx-cream); border: 3px solid var(--hx-brass); border-radius: 14px;
+  padding: 24px 18px; text-align: center; box-shadow: 0 14px 24px rgba(60, 28, 6, .32);
+}
+.hx-time { display: block; font-family: var(--hx-display); font-size: clamp(1.7rem, 3.4vw, 2.3rem); line-height: 1.2; color: var(--hx-cream); text-shadow: 0 3px 0 #8e1a12, 0 5px 0 var(--hx-red-dk); }
+.hx-timeline h3 { margin: 10px 0 2px; font-family: var(--hx-script); font-weight: 400; font-size: 1.8rem; color: var(--hx-gold); }
+.hx-timeline p { margin: 0; font-size: 1.02rem; line-height: 1.45; }
+
+/* ---------- Cooks ---------- */
+
+.hx-spread { display: block; width: min(100%, 760px); height: auto; margin: 0 auto 18px; filter: drop-shadow(0 12px 12px rgba(60, 28, 6, .38)); }
+.hx-cook-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 26px; }
+.hx-cook-grid > div { background: rgba(255, 249, 230, .75); border: 2px solid rgba(217, 165, 78, .7); border-radius: 12px; padding: 20px; }
+.hx-cook-grid h3 { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; font-family: var(--hx-caps); font-weight: 700; font-size: 1.35rem; color: var(--hx-red-dk); }
+.hx-cook-grid ul { margin: 0; padding-left: 18px; font-size: 1.02rem; line-height: 1.45; }
+.hx-cook-grid li + li { margin-top: 6px; }
+
+/* ---------- Cause ---------- */
+
+.hx-cause-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 34px; align-items: center; }
+.hx-page .hx-cause-grid .hx-h2, .hx-page .hx-cause-grid .hx-eyebrow { text-align: left; }
+.hx-cause-grid a { color: var(--hx-gold); }
+.hx-stat { text-align: center; }
+.hx-snowman { display: block; width: min(228px, 68%); height: auto; margin: 0 auto 2px; filter: drop-shadow(0 12px 14px rgba(10, 8, 30, .45)); }
+.hx-stat b { display: block; font-family: var(--hx-display); font-weight: 400; font-size: clamp(2.8rem, 6vw, 4rem); line-height: 1.2; color: var(--hx-cream); text-shadow: 0 3px 0 #8e1a12, 0 6px 0 var(--hx-red-dk); }
+.hx-stat span { display: block; margin-top: 6px; font-family: var(--hx-caps); font-weight: 700; font-size: 1.2rem; }
+
+/* ---------- Where and when ---------- */
+
+.hx-where { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 30px; text-align: center; }
+.hx-where h3 { margin: 12px 0 6px; font-family: var(--hx-caps); font-weight: 700; font-size: 1.35rem; color: var(--hx-ink); }
+.hx-where p { margin: 0 0 4px; font-size: 1.04rem; line-height: 1.45; }
+.hx-where a { color: var(--hx-red-dk); }
+.hx-page .hx-where .hx-ic { margin: 0 auto; }
+
+/* ---------- Past cook-offs ---------- */
+
+.hx-past-card {
+  display: grid; grid-template-columns: 1.25fr 1fr; margin-top: 28px; overflow: hidden; border: 3px solid var(--hx-brass);
+  border-radius: 16px; background: #f5e6c0 url(../images/chili/paper.jpg); color: var(--hx-ink); box-shadow: 0 22px 44px rgba(0, 0, 0, .5);
+}
+.hx-past-card > img { width: 100%; height: 100%; min-height: 260px; object-fit: cover; }
+.hx-past-card > div { padding: clamp(22px, 3.4vw, 36px); align-self: center; }
+.hx-past-card h3 { margin: 0 0 10px; font-family: var(--hx-display); font-weight: 400; font-size: 1.6rem; line-height: 1.3; color: var(--hx-red); }
+.hx-past-card p { margin: 0 0 4px; }
+.hx-past-card .hx-btn-row { justify-content: flex-start; margin-top: 20px; }
+
+.hx-line { list-style: none; margin: 46px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; position: relative; }
+.hx-line::before { content: ''; position: absolute; top: 6px; left: -3%; right: -3%; height: 3px; background: var(--hx-brass); border-radius: 3px; }
+.hx-line li { position: relative; background: #fdf4db; padding: 10px 10px 34px; box-shadow: 0 14px 24px rgba(0, 0, 0, .45); transform: rotate(-2.2deg); transform-origin: top center; }
+.hx-line li:nth-child(even) { transform: rotate(2deg); }
+.hx-line li::before { content: ''; position: absolute; top: -10px; left: 50%; width: 14px; height: 30px; margin-left: -7px; border-radius: 3px; background: linear-gradient(90deg, #b98a4e, #e0b77a 50%, #a8793f); box-shadow: 0 2px 4px rgba(0, 0, 0, .35); }
+.hx-line img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+
+/* ---------- FAQ ---------- */
+
+.hx-faq { max-width: 780px; margin: 26px auto 0; }
+.hx-faq details { background: rgba(255, 249, 230, .85); border: 2px solid rgba(217, 165, 78, .75); border-radius: 12px; margin-bottom: 10px; }
+.hx-faq summary { cursor: pointer; padding: 15px 18px; font-weight: 800; font-size: 1.18rem; list-style: none; display: flex; justify-content: space-between; gap: 14px; align-items: center; }
+.hx-faq summary::-webkit-details-marker { display: none; }
+.hx-faq summary::after { content: '+'; font-family: var(--hx-display); color: var(--hx-red); font-size: 1.3rem; line-height: 1; }
+.hx-faq details[open] summary::after { content: '\2212'; }
+.hx-faq details p { margin: 0; padding: 0 18px 16px; line-height: 1.55; }
+.hx-faq a { color: var(--hx-red-dk); }
+
+/* ---------- Newsletter, contact, footer ---------- */
+
+.hx-page .newsletter { background: #17270f; border: 3px solid var(--hx-brass); border-radius: 16px; box-shadow: 0 22px 44px rgba(0, 0, 0, .5); }
+.hx-page .newsletter h2 { font-family: var(--hx-display); font-weight: 400; color: var(--hx-cream); text-shadow: 0 3px 0 #8e1a12; }
+.hx-page .newsletter p { color: rgba(248, 231, 189, .85); }
+.hx-page .newsletter .eyebrow { font-family: var(--hx-script); font-size: 1.6rem; letter-spacing: 0; text-transform: none; color: var(--hx-gold); margin-bottom: .2em; }
+.hx-page .newsletter .eyebrow::before { display: none; }
+.hx-page .newsletter .btn-primary { background: linear-gradient(#b81e18, #8f130f); color: var(--hx-cream); border: 2px solid var(--hx-brass); }
+
+.hx-contact { display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; align-items: center; }
+.hx-contact h2 { margin: 0 0 16px; font-family: var(--hx-display); font-weight: 400; font-size: clamp(1.35rem, 2.8vw, 1.8rem); line-height: 1.35; color: var(--hx-red); }
+.hx-contact ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.hx-contact li { display: flex; align-items: center; gap: 12px; font-weight: 700; overflow-wrap: anywhere; }
+.hx-contact .hx-ic { width: 42px; height: 42px; }
+.hx-contact .hx-ic svg { width: 21px; height: 21px; }
+.hx-logos { display: flex; justify-content: center; align-items: center; gap: 28px; }
+.hx-logos img { width: auto; height: 124px; }
+
+.hx-page .site-footer { background: linear-gradient(rgba(16, 6, 2, .55), rgba(16, 6, 2, .55)), url(../images/chili/2027/wood.webp); color: var(--hx-cream); border-top: 3px solid var(--hx-brass); }
+.hx-page .site-footer a, .hx-page .footer-col a, .hx-page .social-links a, .hx-page .site-footer .brand { color: var(--hx-cream); }
+.hx-page .site-footer a:hover { color: var(--hx-gold); }
+.hx-page .footer-col h4 { color: var(--hx-gold); }
+.hx-page .footer-bottom { color: rgba(248, 231, 189, .65); }
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 900px) {
+  .hx-awards { grid-template-columns: repeat(2, 1fr); }
+  .hx-sponsor-grid, .hx-cause-grid, .hx-past-card, .hx-contact { grid-template-columns: 1fr; }
+  .hx-where { grid-template-columns: repeat(2, 1fr); }
+  .hx-cook-grid { grid-template-columns: 1fr; }
+  .hx-line { grid-template-columns: repeat(2, 1fr); }
+  .hx-line::before { display: none; }
+  .hx-page .hx-cause-grid .hx-h2, .hx-page .hx-cause-grid .hx-eyebrow, .hx-page .hx-sponsor .hx-h2 { text-align: center; }
+  .hx-past-card > img { max-height: 320px; }
+  .hx-past-card .hx-btn-row { justify-content: center; }
+}
+
+@media (max-width: 720px) {
+  .hx-page .wrap { padding-left: 16px; padding-right: 16px; }
+  .hx-facts { grid-template-columns: 1fr; gap: 16px; }
+  .hx-timeline { grid-template-columns: 1fr; gap: 14px; }
+  .hx-sec { padding: 52px 0; }
+  .hx-wood + .hx-wood { padding-top: 0; }
+  .hx-sec.hx-hung { padding-top: 100px; }
+  .hx-garland { height: 68px; background-size: auto 68px; }
+  .hx-mistletoe { top: 30px; width: 66px; }
+  .hx-page .countdown { gap: 8px; flex-wrap: nowrap; }
+  .hx-page .countdown-unit { min-width: 0; flex: 1 1 0; padding: 10px 2px 6px; }
+  .hx-page .countdown-value { font-size: 1.55rem; }
+  .hx-page .countdown-label { font-size: .72rem; letter-spacing: 0; }
+  .hx-btn-row .btn { width: 100%; }
+}
+
+@media (max-width: 480px) {
+  .hx-awards { grid-template-columns: 1fr; }
+  .hx-where { grid-template-columns: 1fr; }
+  .hx-line { gap: 14px; }
+}
