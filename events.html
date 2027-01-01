@@ -24,7 +24,30 @@
 <meta name="twitter:image" content="https://tampapowerplates.com/images/og-cover.jpg">
 <link rel="stylesheet" href="css/style.css">
 <!-- LUNCH_JSONLD_START -->
-<!-- No Event structured data while next month's lunch isn't confirmed yet. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Event",
+  "name": "January Power Plates lunch",
+  "startDate": "2027-01-29T12:00:00-05:00",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "eventStatus": "https://schema.org/EventScheduled",
+  "location": {
+    "@type": "Place",
+    "address": "4009 Tampa Road, Oldsmar, FL 34677"
+  },
+  "image": [
+    "https://www.eventbrite.com/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F1200669893%252F67117592245%252F1%252Foriginal.20270101-153035%3Fw%3D940%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26s%3D1da053fbdd75944836f49ada53fefa06&w=940&q=75"
+  ],
+  "organizer": {
+    "@type": "Organization",
+    "name": "Power Plates",
+    "url": "https://tampapowerplates.com/"
+  },
+  "url": "https://januarypowerplates.eventbrite.com",
+  "endDate": "2027-01-29T14:00:00-05:00"
+}
+</script>
 <!-- LUNCH_JSONLD_END -->
 </head>
 <body>
@@ -70,17 +93,26 @@
         <h2>Monthly lunch</h2>
       </div>
       <!-- LUNCH_STATE_START
-      month: december
-      eventbrite: https://decemberpowerplates.eventbrite.com
-      startDate: 2026-12-18T12:00:00-05:00
-      endDate: 2026-12-18T14:00:00-05:00
+      month: january
+      eventbrite: https://januarypowerplates.eventbrite.com
+      startDate: 2027-01-29T12:00:00-05:00
+      endDate: 2027-01-29T14:00:00-05:00
       LUNCH_STATE_END -->
       <!-- LUNCH_CARD_START -->
       <div class="lunch-card-wrap">
-        <div class="card" style="text-align:center;">
-          <span class="tag">Stay tuned</span>
-          <h3>Next lunch coming soon</h3>
-          <p>We're finalizing the details for next month's lunch. Join the newsletter below and you'll be the first to know when RSVP opens.</p>
+        <div class="card place-card">
+          <a class="place-photo-link" href="https://januarypowerplates.eventbrite.com" target="_blank" rel="noopener">
+            <div class="place-photo">
+              <img src="https://www.eventbrite.com/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F1200669893%252F67117592245%252F1%252Foriginal.20270101-153035%3Fw%3D940%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26s%3D1da053fbdd75944836f49ada53fefa06&w=940&q=75" alt="January Power Plates lunch" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+              <div class="place-photo-fallback">January Power Plates lunch</div>
+            </div>
+          </a>
+          <div class="place-body">
+            <span class="tag">Friday, January 29 &middot; 12&ndash;2 PM</span>
+            <h3>January Power Plates lunch</h3>
+            <p>4009 Tampa Road, Oldsmar, FL 34677</p>
+            <a href="https://januarypowerplates.eventbrite.com" target="_blank" rel="noopener" class="btn btn-primary mt-lg">RSVP on Eventbrite</a>
+          </div>
         </div>
       </div>
       <!-- LUNCH_CARD_END -->
